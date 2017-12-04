@@ -59,6 +59,7 @@ Name | Type | Default Value | Description
 `LandingGear`|String|`Taildragger`|Set the behavior of the craft after touching the runway. Use `Tricycle` for crafts with [tricycle style landing gear](https://en.wikipedia.org/wiki/Tricycle_landing_gear) and `Taildragger` for crafts with [conventional style landing gear](https://en.wikipedia.org/wiki/Conventional_landing_gear).
 
 The `fly` script is an atmospheric autopilot. It does have a graphic user interface (GUI) where you can adjust flight parameters and autopilot modes.
+
 When `KindOfCraft` is `Shuttle`, the ILS mode will be engaged automatically and will try to land the craft on KSC runway.
 
 `LANDVAC`
@@ -204,7 +205,9 @@ Drives a rover autonomously, either following another craft, driving to a waypoi
 - **List (Of GeoCoordinates)**: When `TargetToFollow` is a List of GeoCoordinates, the rover will drive to each one of the points, in the order they are listed. When reaching within a radius of `DistanceToFollow`, the rover will change to the next item in the list. It will stop within a distance of `DistanceToFollow` from the last waypoint.
 
 The rover will drive respecting the `speedLimit` parameter. Notice that is the *relative* speed, so when following a moving target, the actual speed will be different from `speedLimit`. 
+
 When driving faster the `turnfactor`, the steering will be reduced by the `turnfactor` divided by the groundspeed. This effectively increases the turning radius of the rover and reduce the chance of a rollover. Smaller `turnfactor` increases the turning radius. 
+
 The program calculates the time to reach the target, and whenever this time is less than `BreakTime` it applies the brakes. That prevents rear collisions or overshooting waypoints. If your rover brakes aren't much effective, increase the value.
 
 `ROVER`
@@ -233,6 +236,7 @@ Name | Type | Default Value | Description
 `turnfactor` |Scalar| 5 | Value used to adjust steering with speed. Reduce for rovers prone to rollover.
 
 The `roverdrive` is an interactive rover autopilot with a Graphic User Interface (GUI). It can be used as an assist to manually drive rovers, as an autopilot, keeping an speed and heading of your choice and can also be used to save routes to use with `roverroute` script.
+
 This script have a built-in stability assist mode, that engages automatically when the rover jumps over terrain or start a roll over. This stability mode will use reaction wheels and RCS system to try to make the vehicle land with all its wheels after a jump, or recover from a roll over.
 
 `ROVERROUTE`
@@ -245,6 +249,7 @@ Name | Type | Default Value | Description
 `MaxSpeed` |Scalar| 28 | Maximum relative speed to target. Default is about 100km/h (62mph).
 
 Provides a text-mode list of routes generated with `roverdrive` program, and let you choose one to follow with `rover_autosteer` script.
+
 Those routes are saved as JSON files in `0:/routes` directory.
 
 `TRANSFER`
