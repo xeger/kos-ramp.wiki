@@ -194,15 +194,81 @@ Name | Type | Default Value | Description
 -----|------|---------------|------------
 `TargetToFollow`|See note| - | The target to drive to or follow. See notes below.
 `DistanceToFollow`|Scalar| 30 | The distance to keep from the target.
-`speedlimit` |Scalar| 28 | Maximum relative speed to target. Default is about 100km/h.
+`speedlimit` |Scalar| 28 | Maximum relative speed to target. Default is about 100km/h (62mph).
 `turnfactor` |Scalar| 5 | Value used to adjust steering with speed. Reduce for rovers prone to rollover.
 `BreakTime` |Scalar| 3 | Approximate time to stop the rover with brakes. Higher values will make the rover to brake sooner. 
 
 Drives a rover autonomously, either following another craft, driving to a waypoint or following a list of waypoints. The behavior is determined by the type of `TargetToFollow` parameter:
-- Vessel: When `TargetToFollow` is a vessel, `rover_autosteer` will follow that target, `DistanceToFollow` will determine the distance to keep from the desired vessel. Note that this is independent from the target vessel selected in KSP Interface.
-- GeoCoordinates: When `TargetToFollow` is a GeoCoordinate (usually defined by the `LatLng()` command) the program will drive the rover in a straight line to that point, and stops in a distance of `DistanceToFollow`.
-- List (Of GeoCoordinates): When `TargetToFollow` is a List of GeoCoordinates, the rover will drive to each one of the points, in the order they are listed. When reaching within a radius of `DistanceToFollow`, the rover will change to the next item in the list. It will stop within a distance of `DistanceToFollow` from the last waypoint.
+- **Vessel**: When `TargetToFollow` is a vessel, `rover_autosteer` will follow that target, `DistanceToFollow` will determine the distance to keep from the desired vessel. Note that this is independent from the target vessel selected in KSP Interface.
+- **GeoCoordinates**: When `TargetToFollow` is a GeoCoordinate (usually defined by the `LatLng()` command) the program will drive the rover in a straight line to that point, and stops in a distance of `DistanceToFollow`.
+- **List (Of GeoCoordinates)**: When `TargetToFollow` is a List of GeoCoordinates, the rover will drive to each one of the points, in the order they are listed. When reaching within a radius of `DistanceToFollow`, the rover will change to the next item in the list. It will stop within a distance of `DistanceToFollow` from the last waypoint.
+
 The rover will drive respecting the `speedLimit` parameter. Notice that is the *relative* speed, so when following a moving target, the actual speed will be different from `speedLimit`. 
 When driving faster the `turnfactor`, the steering will be reduced by the `turnfactor` divided by the groundspeed. This effectively increases the turning radius of the rover and reduce the chance of a rollover. Smaller `turnfactor` increases the turning radius. 
 The program calculates the time to reach the target, and whenever this time is less than `BreakTime` it applies the brakes. That prevents rear collisions or overshooting waypoints. If your rover brakes aren't much effective, increase the value.
 
+`ROVER`
+-------
+
+### Parameters:
+- None.
+
+Provides a text-mode menu for the rover scripts.
+
+`ROVERCONVOY`
+-------------
+
+### Parameters:
+- None.
+
+Provides a text-mode list of all rovers in the same body that your own vessel, and let you choose one to follow with `rover_autosteer` script.
+
+`ROVERDRIVE`
+------------
+
+### Parameters:
+Name | Type | Default Value | Description
+-----|------|---------------|------------
+`speedlimit` |Scalar| 39 | Maximum allowed speed. Default is about 140km/h (88mph).
+`turnfactor` |Scalar| 5 | Value used to adjust steering with speed. Reduce for rovers prone to rollover.
+
+The `roverdrive` is an interactive rover autopilot with a Graphic User Interface (GUI). It can be used as an assist to manually drive rovers, as an autopilot, keeping an speed and heading of your choice and can also be used to save routes to use with `roverroute` script.
+This script have a built-in stability assist mode, that engages automatically when the rover jumps over terrain or start a roll over. This stability mode will use reaction wheels and RCS system to try to make the vehicle land with all its wheels after a jump, or recover from a roll over.
+
+`ROVERROUTE`
+------------
+
+### Parameters:
+Name | Type | Default Value | Description
+-----|------|---------------|------------
+`WaypointTolerance`|Scalar| 5 | Allowed distance deviation from waypoints.
+`MaxSpeed` |Scalar| 28 | Maximum relative speed to target. Default is about 100km/h (62mph).
+
+Provides a text-mode list of routes generated with `roverdrive` program, and let you choose one to follow with `rover_autosteer` script.
+Those routes are saved as JSON files in `0:/routes` directory.
+
+`TRANSFER`
+----------
+
+### Parameters:
+- None.
+
+Transfer your ship to another body with the same parent. It align planes, do Hohmann transfers and establishes a new orbit on target body. It can't transfer for bodies with different parent, i.e., if you are orbiting Kerbin, you can transfer to Mun and Minmus only. If you're orbiting the Sun, you can transfer to any planet, but none of their moons.
+
+`UTIL_MAKESTARTUP`
+------------------
+
+### Parameters:
+- None.
+
+Creates a sample startup script for your ship.
+
+`WARP`
+------
+
+### Parameters:
+Name | Type | Default Value | Description
+-----|------|---------------|------------
+`dT` |Scalar| - | Time, in seconds, to warp.
+
+Warps the time to the desired amount of seconds.
