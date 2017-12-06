@@ -1,5 +1,5 @@
-Scripts Index
-=============
+Scripts Reference
+=================
 
 `APPROACH`
 ----------
