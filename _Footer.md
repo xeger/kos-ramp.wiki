@@ -1,0 +1,1 @@
+RAMP is a set of scripts written for [kOS](https://ksp-kos.github.io/KOS/), a mod for the amazing [Kerbal Space Program](https://kerbalspaceprogram.com/)
