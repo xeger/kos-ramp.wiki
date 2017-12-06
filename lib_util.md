@@ -45,6 +45,7 @@ residualSpeed | Scalar | 0.01 | Maximum admissible residual speed.
 MaximumTime | Scalar | 15 | Maximum Time to achieve results.
 
 This function intends to use the ship's RCS system to zero the magnitude of a vector, usually a maneuver node vector or a relative speed vector.
+
 To be able to do that, the function must be able to keep track of such vector while it's running. Usually passing a vector as a parameter to a function, for example:
 ```
 function myFun {
@@ -56,8 +57,11 @@ lock myVec to someNode:deltaV.
 myFun(myVec).
 ```
 Makes a copy of `myVec` with the value it had the moment the function was called. So, every time the function checks the value of `SomeVector` parameter, it will be the same, regardless what happens. 
+
 To solve that, usually, the value should be passed *by reference* to the function. That is not an option in KerboScript.
+
 But we can exploit how the `lock` keyword works under the hood. Every time we `lock` a variable to something, for example:
+
 `lock myVal to SHIP:ALTITUDE * 2.`
 Under the hood KerboScript compiler do something like this:
 ```
@@ -66,11 +70,17 @@ function myVal {
 }
 ```
 This means we can handle locked variables as functions (because they are indeed functions!) and, for example, use parenthesis, like `myVal()` to access that locked variable from within other script file, or use at sign like `myVal@` to get a *delegate* to that function.
+
 This means that if we pass `myVal@` as a parameter to a function, it will be able to use that delegate (also called handle or pointer in other languages) to access the updated return value of `myVal`.
+
 So, in order to properly use `utilRCSCancelVelocity` we first must lock some variable to the desired vector we want `utilRCSCancelVelocity` to Cancel:
+
 `lock ndDeltaV to -nodeNd:deltav.`
+
 Then we can call `utilRCSCancelVelocity` with a delegate to that variable:
+
 `utilRCSCancelVelocity(ndDeltaV@,0.1,15).`
+
 The other two parameters are optional and are respectively the maximum amount of velocity is tolerable (note that 0 is, in pratice, impossible. There will be ever some very small error) and the maximum time the script should keep trying to zero that speed. The default values are respectively `0.1`m/s and `15`s.
 
 `utilIsShipFacing`
