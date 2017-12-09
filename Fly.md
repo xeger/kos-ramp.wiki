@@ -1,0 +1,17 @@
+# `FLY` The atmospheric autopilot
+
+The `fly` script is a complete atmospheric autopilot for your planes and shuttles. The script uses a Graphic User Interface to makes the control of its features easier.
+
+## Parameters
+
+Name | Type | Default Value | Description
+-----|------|---------------|------------
+`KindOfCraft`|String|`Plane`|Set the ILS/Autoland profile. Use `Plane`for aeroplanes and `Shuttle` for space shuttles. 
+`LandingGear`|String|`Taildragger`|Set the behaviour of the craft after touching the runway. Use `Tricycle` for crafts with [tricycle style landing gear](https://en.wikipedia.org/wiki/Tricycle_landing_gear) and `Taildragger` for crafts with [conventional style landing gear](https://en.wikipedia.org/wiki/Conventional_landing_gear).
+
+Normal planes, with tricycle landing gear, can be flow by running `fly` without any parameters. If you wish to fly a plane with conventional landing gear (when the main wheels are in the front and the small wheel used for steering is in the tail) run the script as `fly("Plane","Taildragger")` to enable protection against nose-over accidents.
+
+When you're using `fly` to land a shuttle that just deorbited, run it like `fly("Shuttle")` to enable a steeper glideslope and to start the script with the ILS (Instrument Landing System) sequence active.
+
+## Modes of Operation
+
