@@ -2,9 +2,9 @@
 
 ***
 
-[Scripts reference](Scripts)
+[**Scripts reference**](Scripts)
 
-[Fly (Atmospheric autopilot](Fly)
+[Fly (Atmospheric autopilot)](Fly)
 
 ***
 
