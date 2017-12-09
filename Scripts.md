@@ -55,8 +55,8 @@ Docks with your target vessel. To this works somethings must be noted:
 ### Parameters:
 Name | Type | Default Value | Description
 -----|------|---------------|------------
-`KindOfCraft`|String|`Plane`|Set the ILS/Auto land profile. Use `Plane`for airplanes and `Shuttle` for space shuttles. 
-`LandingGear`|String|`Taildragger`|Set the behavior of the craft after touching the runway. Use `Tricycle` for crafts with [tricycle style landing gear](https://en.wikipedia.org/wiki/Tricycle_landing_gear) and `Taildragger` for crafts with [conventional style landing gear](https://en.wikipedia.org/wiki/Conventional_landing_gear).
+`KindOfCraft`|String|`Plane`|Set the ILS/Autoland profile. Use `Plane`for aeroplanes and `Shuttle` for space shuttles. 
+`LandingGear`|String|`Taildragger`|Set the behaviour of the craft after touching the runway. Use `Tricycle` for crafts with [tricycle style landing gear](https://en.wikipedia.org/wiki/Tricycle_landing_gear) and `Taildragger` for crafts with [conventional style landing gear](https://en.wikipedia.org/wiki/Conventional_landing_gear).
 
 The `fly` script is an atmospheric autopilot. It does have a graphic user interface (GUI) where you can adjust flight parameters and autopilot modes.
 
