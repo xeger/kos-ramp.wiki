@@ -27,4 +27,4 @@ The Autopilot subsystem is divided into three parts: *LNAV*, *VNAV* and *Yaw dum
 
 - **HLD** (Hold): Holds a desired flight path.
 - **ILS** (Instrument Landing System): Lands on a runway.
-- **OFF**: Deflates Otto and let the user fly the plane manually.
+- **OFF**: Deflates [Otto](https://www.youtube.com/watch?v=_WQfZYacEAw)and let the user fly the plane manually.
