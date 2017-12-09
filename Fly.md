@@ -23,4 +23,8 @@ The Autothrottle system has 3 modes of operation:
 - **MCT** (Maximum continuum thrust) mode: Keep the craft flying at maximum throttle.
 - **OFF** mode: Let the user control the engines' power.
 
-The Autopilot subsystem is divided into three parts: *LNAV*, *VNAV* and *Yaw dumper*. LNAV stands for lateral navigation and is responsible for controlling the craft's ailerons. VNAV stands for vertical navigation and its job is to control the craft's elevators and finally, Yaw dumper controls the rudder.
+The Autopilot subsystem is divided into three parts: *LNAV*, *VNAV* and *Yaw dumper*. LNAV stands for lateral navigation and is responsible for controlling the craft's ailerons. VNAV stands for vertical navigation and its job is to control the craft's elevators and finally, Yaw dumper controls the rudder. Those parts are not fully independent and are controlled in 3 main modes of operation:
+
+- **HLD** (Hold): Holds a desired flight path.
+- **ILS** (Instrument Landing System): Lands on a runway.
+- **OFF **: Deflates Otto and let the user fly the plane manually.
